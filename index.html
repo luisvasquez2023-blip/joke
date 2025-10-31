@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Joke</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f8ff;
+      transition: background-color 1s;
+    }
+
+    .container {
+      margin-top: 50px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #2196f3;
+      color: white;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0b79d0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #punchline {
+      font-weight: bold;
+      color: #2e8b57;
+      transition: transform 1s, color 1s;
+    }
+
+    .fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>My Animated Joke</h1>
+    <img id="jokeImage" src="i.webp" alt="Setup Image" width="250" />
+    <p id="setup">Why did the monkey sit on the internet?</p>
+    <button id="showPunchline">Tell me the punchline!</button>
+    <p id="punchline" class="hidden">Because it wanted to surf the web!</p>
+  </div>
+
+  <script>
+    document.getElementById("showPunchline").addEventListener("click", function() {
+      const punchline = document.getElementById("punchline");
+      const image = document.getElementById("jokeImage");
+
+      // Reveal the punchline
+      punchline.classList.remove("hidden");
+      punchline.classList.add("fade-in");
+
+      // Change background color
+      document.body.style.backgroundColor = "#ffe4b5";
+
+      // Switch image
+      image.src = "b.jpg";
+
+      // Animate punchline
+      punchline.style.transform = "scale(1.5)";
+      punchline.style.color = "red";
+
+      // Reset animation after a moment
+      setTimeout(() => {
+        punchline.style.transform = "scale(1)";
+        punchline.style.color = "#2e8b57";
+      }, 1500);
+
+      // Disable button after click
+      this.disabled = true;
+      this.textContent = "😂 Good one!";
+    });
+  </script>
+</body>
+</html>
